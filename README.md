@@ -1,4 +1,20 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# 📧 Next.js Email Sender with Dynamic PDF Attachment
+
+This project is a **Next.js API-based email sender** that:
+- Sends emails using **Gmail SMTP** with **App Password**
+- Generates a **dynamic PDF from HTML** using Puppeteer
+- Attaches the generated PDF to the email
+
+---
+
+## 🚀 Features
+- Send emails via Gmail SMTP
+- Generate PDF from an HTML template (title, price, total)
+- Attach generated PDF to the email
+- API route (`/api/send-invoice-email`) for sending emails
+- Secure credentials using `.env.local`
+
+---
 
 ## Getting Started
 

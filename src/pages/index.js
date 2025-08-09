@@ -12,6 +12,24 @@ const geistMono = Geist_Mono({
 });
 
 export default function Home() {
+  async function sendEmail() {
+  const res = await fetch("/api/send-invoice-email", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    to: "salamaslam.official@gmail.com",
+    subject: "Your Invoice",
+    text: "Please find your invoice attached.",
+    title: "Invoice #123",
+    price: 50,
+    total: 55, // maybe includes tax
+  }),
+});
+
+  const data = await res.json();
+  console.log(data);
+}
+
   return (
     <div
       className={`${geistSans.className} ${geistMono.className} font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20`}
@@ -109,6 +127,19 @@ export default function Home() {
           />
           Go to nextjs.org →
         </a>
+        <button
+          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
+          onClick={sendEmail}
+        >
+          <Image
+            aria-hidden
+            src="/email.svg"
+            alt="Email icon"
+            width={16}
+            height={16}
+          />
+          Send email
+        </button>
       </footer>
     </div>
   );
